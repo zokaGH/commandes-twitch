@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commandes - Formule 1</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    background: #111318;
+    color: #f1f1f1;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 650px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #999;
+    margin-bottom: 40px;
+}
+
+h2 {
+    font-size: 18px;
+    border-bottom: 1px solid #393c43;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+.commands {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.command {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #20232a;
+    border: 1px solid #393c43;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-size: 15px;
+}
+
+.command:hover {
+    background: #30343d;
+}
+
+.command span:last-child {
+    color: #aaa;
+}
+
+.command.copied {
+    border-color: #55b987;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+@media (max-width: 420px) {
+    .commands {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>COMMANDES</h1>
+<p class="subtitle">Découvrez les anecdotes de l'histoire de la Formule 1</p>
+
+<h2>Circuits</h2>
+<div class="commands">
+    <button class="command" onclick="copyCommand(this, '!zolder1')"><span>!zolder1</span><span>Copier</span></button>
+    <button class="command" onclick="copyCommand(this, '!zolder2')"><span>!zolder2</span><span>Copier</span></button>
+    <button class="command" onclick="copyCommand(this, '!zolder3')"><span>!zolder3</span><span>Copier</span></button>
+    <button class="command" onclick="copyCommand(this, '!zolder4')"><span>!zolder4</span><span>Copier</span></button>
+</div>
+
+<h2>Grands Prix</h2>
+<div class="commands">
+    <button class="command" onclick="copyCommand(this, '!belgique82a')"><span>!belgique82a</span><span>Copier</span></button>
+    <button class="command" onclick="copyCommand(this, '!belgique82b')"><span>!belgique82b</span><span>Copier</span></button>
+    <button class="command" onclick="copyCommand(this, '!belgique82c')"><span>!belgique82c</span><span>Copier</span></button>
+    <button class="command" onclick="copyCommand(this, '!belgique82d')"><span>!belgique82d</span><span>Copier</span></button>
+</div>
+
+<footer>
+    Catalogue des commandes disponibles sur la chaîne
+</footer>
+
+</main>
+
+<script>
+async function copyCommand(button, command) {
+    try {
+        await navigator.clipboard.writeText(command);
+        button.classList.add("copied");
+        button.querySelector("span:last-child").textContent = "Copié !";
+
+        setTimeout(() => {
+            button.classList.remove("copied");
+            button.querySelector("span:last-child").textContent = "Copier";
+        }, 1500);
+    } catch (error) {
+        alert("Impossible de copier automatiquement. Commande : " + command);
+    }
+}
+</script>
+
+</body>
+</html>
